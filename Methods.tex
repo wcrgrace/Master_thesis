@@ -1,0 +1,246 @@
+\chapter{Methodology}
+\section{Data}
+\label{sec:data}
+\subsection{Study population}
+The ongoing ENVIR\textit{ON}AGE birth cohort recruits mothers with a singleton newborn at arrival for delivery at the East-Limburg Hospital in Genk, Belgium \citep{JanssenBg2017CPTE}. This study used data from 199 mother-newborn pairs that were recruited between July 2014 and June 2015.
+
+The cord blood samples were collected at birth. Parameters such as newborn's gender, gestational age, birth date, maternal age, maternal pre-pregnancy body mass index (BMI) and parity were obtained from medical records. Information on other variables was gathered via questionnaires and are described as follows. Ethnicity of a newborn was classified as European if at least 2 grandparents were Europeans, and classified as non-European otherwise. Educational level of the mothers was labelled ``low" if they did not obtain any diploma, as ``middle" if they obtained only a high school diploma, and as ``high" if they obtained a college or university degree. The smoking status of a mother was labelled as ``never smoked", ``former smoker" (if she had quit smoking before pregnancy), or ``smoker" (if she continued smoking during pregnancy).
+
+%The study has been approved by the ethical committees of Hasselt University and East-Limburg Hospital and was conducted according to the ethical principles in Helsinki declaration.% \citep{2000WMAd}.
+
+For statistical analysis, we used observations with complete records on PM\textsubscript{2.5} exposure and covariate information, resulting in a sample size of 190 in this study.
+%The complete record of weekly average PM\textsubscript{2.5} concentrations from the first to the last week were missing in 2 observations. 7 observations missed values of part of the characteristics covariates. Therefore, a total of 190 mother-newborn pairs were included in this analysis.
+
+\subsection{Exposure}
+Daily PM\textsubscript{2.5} concentrations (\si{\micro\gram/\metre^3}) were obtained from the Belgian Interregional Environment Agency.
+Residential PM\textsubscript{2.5} exposure during pregnancy was estimated for each mother's address by the combination of land-cover data from satellite images and pollutant data from official fixed monitoring stations, processed by a model chain of spatial-temporal interpolation \citep{JanssenBg2017CPTE} and a dispersion model \citep{LefebvreW.2013Paeo}, providing high-resolution exposure values. This interpolation tool has been shown to explain 80\% of the spatiotemporal variance for PM\textsubscript{2.5} \citep{telomere} and has been applied in identifying an internal biomarker for combustion-related air pollution \citep{SaenenNellyD2017CUEC}. 
+
+Based on the daily residential PM\textsubscript{2.5} concentrations, we then calculated the weekly average PM\textsubscript{2.5} concentrations from gestational week 1 to week 40 for each mother, with week 1 starting from the estimated date of conception. Address changes of the mothers during pregnancy were taken into account. In case that gestational age was less than 40 weeks, the exposure values after delivery until week 40 were set to zero. In a sensitivity analysis, we included only term births to lower the potential influence of the missing PM\textsubscript{2.5} measurements entering the model as zeros. 
+
+
+
+\subsection{Response}
+The cord blood samples collected at birth were used to determine the epigenome-wide DNA methylation profile through hybridization to the Illumina Infinium HumanMethylation450K BeadChip arrays \citep{BibikovaMarina2011HdDm}. The methylated (M) and unmethylated (U) signal intensities were detected with 12 samples per array. The $\beta$-value indicating the methylation level at each CpG site is calculated as $\beta=M/(M+U+\alpha)$ with $\alpha$ an offset value used to stabilize the calculation when both $M$ and $U$ are small \citep{WeinholdLeonie2016ASMf}. The resulting $\beta$-values range from 0 (unmethylated) to 1 (fully methylated). The raw data underwent normalization and each CpG site was trimmed for outlying samples whose $\beta$-value falls out of the range $[Q_1-3\times IQR,\ Q_3+3\times IQR]$, with $Q_1$ and $Q_3$ the first and the third quartiles respectively and $IQR$ the inter-quartile range. The $\beta$-values identified as outliers were replaced by missing values. 
+
+CpG sites in the methylation data were annotated with their location in genome and the corresponding reference genes. The CpG loci annotated with UCSC gene name that contains string “IGF2” or “H19” were selected for this study. In this subset, there were 145 CpG loci related to $IGF2$ gene and 62 CpG loci related to $H19$. CpG loci related to one gene were correlated \citep{cpg_corr}. We performed factor analysis on the CpG loci within each gene to model the correlation structure among the loci and reduce the number of response variables.
+
+Since the methylation array was performed in batches with $2\times 6$ samples per each array chip, batch effects existed due to sample plate and sentrix positions (row and column coordinate). Samples processed on a same plate were not independent from each other. The signal read from different sample plates but at the same position might also be correlated. These factors were introduced into our analysis as random effects.
+
+
+\section{Factor analysis}
+\label{section:method_factor}
+Factor analysis is an unsupervised learning technique used to model observed variables (indicators) by using a smaller number of unobserved variables (latent factors) to explain the covariance structure among the indicators. Through factor analysis, the variance and covariance among the indicators are partitioned into common variance and unique variance. The latent factors are thus also termed ``common factors''. The common variance is the part of total variance shared among indicators and is quantified by communality -- the higher the correlation among them, the closer the communality to 1. The unique variance is the remaining variance that is specific to a single indicator. \citep{factor_analysis} An example factor model is shown in Figure~\ref{fig:factor_model}.
+
+\begin{figure}[htp!]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/factor_analysis.png}
+    \caption[Schematic illustration of a factor model.]{Schematic illustration of a factor model. The weights for links between common factors and indicators are the corresponding factor loadings. The common factors are also allowed to be correlated.}
+    \label{fig:factor_model}
+\end{figure}
+
+
+Factor analysis is widely used as a dimension reduction tool for correlated variables. Applications of factor analysis in cognitive neuroscience \citep{YuLei2017ABBG,ConradtElisabeth2015Ppoi}, psychopathology \citep{MilaniakIzabela2017ViDm,RijlaarsdamJolien2017Pudi} and metabolic diseases \citep{MohammadHosseinRahimi2019IbvD,Hossein} are frequent, and the application in studying methylation patterns \citep{YuLei2017ABBG,ConradtElisabeth2015Ppoi,MilaniakIzabela2017ViDm,RijlaarsdamJolien2017Pudi,KappilMayaA.2015PEPo} is also not new. In the present study, the methylation measurements are given on multiple CpG sites (could be more than a hundred) that are correlated within one imprinted gene and even across different genes such as the $IGF2/H19$ gene pair. This correlation structure is promising for factor analysis. Besides, the $\beta$-value on each CpG cite is bounded by 0 and 1 and the distribution tends to be skewed. After factor analysis the measurements are transformed into standardized factor scores with symmetric distribution which is more proper to be used in a Gaussian regression.
+
+
+\subsection{Mathematical notations}
+The following series of multiple regression models is applied as the factor model:
+\begin{align}
+\label{eq:factor_model}
+    Y_1 & = l_{11}F_1 + \dots + l_{1j}F_j + \dots + l_{1m}F_m + \epsilon_1\\ \nonumber
+    & \vdots \\ \nonumber
+    Y_i & = l_{i1}F_1 + \dots + l_{ij}F_j + \dots + l_{im}F_m + \epsilon_i \\ \nonumber
+    & \vdots \\ \nonumber
+    Y_p & = l_{p1}F_1 + \dots + l_{pj}F_j + \dots + l_{pm}F_m + \epsilon_p    
+\end{align}
+with $i=1,2,\dots,p$ and $j=1,2,\dots,m$.
+In this analysis, $Y_i$ stands for the $i$-th CpG locus's $\beta$-value associated to a gene, which is also the $i$-th ``indicator'' in the factor model. The $\beta$-values were standardized before input to the model and thus intercepts are left out. $F_j$ denotes the standardized $j$-th common factor and $l_{ij}$ denotes the regression coefficient of the $i$-th indicator on the $j$-th factor, termed factor loadings. Thus, factor loading $l_{ij}$ is the covariance between $Y_i$ and $F_j$ (or correlation between standardized $Y_i$ and $F_j$). The errors are denoted by $\epsilon_i$. It is assumed that $E(\epsilon_i)=0$ for $i=1,2,\dots,p$ and that the variance is $\text{Var}(\epsilon_i)=\psi_i$, which is the unique variance of indicator $Y_i$. Error terms of different indicators are assumed to be independent from the common factors and are independent from each other. The variance of indicator $Y_i$ is $\text{Var}(Y_i)=\sum^m_{j=1}l^2_{ij}+\psi_i=1$ and $\sum^m_{j=1}l^2_{ij}$ is the communality of indicator $Y_i$. The covariance between two indicators $i$ and $i'$ is $\text{cov}(Y_i, Y_{i'}) = \sum_{j=1}^{m}l_{ij}l_{i'j}$. \citep{factor_analysis_math}
+
+Model~\ref{eq:factor_model} in matrix notation is 
+\begin{align}
+\label{eq:factor_model_matrix}
+    \boldsymbol{Y}=\boldsymbol{L}\boldsymbol{F} + \boldsymbol{\epsilon}
+\end{align}
+with the variance-covariance matrix in case of an orthogonal factor model
+\begin{align}
+    \mathbf{\Sigma}=\mathbf{LL}^T+\boldsymbol{\Psi}
+\end{align}
+where $\mathbf{LL}^{T}$ contains the variance explained by the factor model and
+\begin{align}
+    \boldsymbol{\Psi}=\left(
+    \begin{array}{cccc}
+    \psi_1 & 0 & \dots & 0 \\ 
+    0 & \psi_2 & \dots & 0 \\ 
+    \vdots & \vdots & \ddots & \vdots\\ 
+    0 & 0 & \dots & \psi_p \end{array}\right)
+\end{align}
+contains the unexplained variance.
+
+Another important assumption for factor analysis is that there does exist some correlation among the variables so that common factors can be identified. A measure of the factorability of a variable is the measure of sampling adequacy (MSA) \citep{KaiserHenryF1960TAoE}, defined as
+\begin{align}
+\label{eq:MSA}
+    \text{MSA}_{i} = \frac{\displaystyle \sum_{i' \neq i}r_{ii'}^{2}}{\displaystyle \sum_{i' \neq i}r_{ii'}^{2} + \sum_{i'\neq i}p_{ii'}^{2}}
+\end{align}
+where the $r_{ii'}$ is the correlation between two different variables $i$ and $i'$ and $p_{ii'}$ is the partial correlation between the two variables conditioned on all other variables. When all partial correlations are nearly zero, the MSA is close to one, indicating good adequacy of variable $i$ for factor analysis. A similar measure of factorability for a whole data set is the Kaiser-Meyer-Olkin (KMO) statistic
+\begin{align}
+    \text{KMO} = \frac{\underset {j \neq k} {\sum \sum}r_{jk}^2} {\underset {j \neq k} {\sum \sum}r_{jk}^2 + {\underset{j\neq k} {\sum \sum}} p_{jk}^2}
+\end{align}
+A rule-of-thumb is that MSA or KMO larger than 0.80 indicates adequacy for factor analysis and larger than 0.60 is acceptable. 
+
+The factor solution can be evaluated based the residual correlation matrix. One important index is the square root of mean squared off-diagonal residuals (RMSR), defined as
+\begin{align}
+    RMSR&=\sqrt{\frac{\sum^p_{i=1}\sum^p_{j\neq i}res^2_{ij}}{p(p-1)/2}}
+\end{align}
+with $res_{ij}$ the residual correlation at row $i$ and column $j$. Another one is the square root of mean squared partial residuals (RMS partial). Model of good fit should have small values in both indices.
+
+\subsection{Iterative principal component factoring}
+One of the most popular techniques for factor analysis is the principal component factoring (PCF). In PCF the initial estimates of communalities are assumed to be equal to one. The correlation matrix with estimated communalities as its diagonal elements ($\mathbf{\Sigma^{(0)}}$) is subject to a principal component analysis (PCA), which yields $\mathbf{\Sigma^{(0)}}=\mathbf{L^{(0)}L^{(0)}}^T$.
+Then the diagonal elements of $\mathbf{\Sigma^{(0)}}$ are replaced by the newly estimated communalities from the model parameterized by $\mathbf{L^{(0)}}$, leading to the latest correlation matrix $\mathbf{\Sigma^{(1)}}$. This matrix is again subject to PCA yielding $\mathbf{\Sigma^{(1)}}=\mathbf{L^{(1)}L^{(1)}}^T$ and the diagonals are replaced by new communalities. This process is iterated until the changes in communalities are below a predefined value. This method aims to minimize the residual correlations which is the difference between the observed correlation matrix and the correlation explained by the factor model.  
+
+\subsection{Factor rotations}
+The number of factor solutions for a set of variables is infinite, which is termed the indeterminacy of factor solutions. If any orthonormal transformation matrix $\mathbf{C}$ such that $\mathbf{C}\mathbf{C}^T=\mathbf{C}^T\mathbf{C}=1$ is introduced into equation~\ref{eq:factor_model_matrix}, we have
+\begin{align}
+    \boldsymbol{Y}&=\mathbf{L}\mathbf{C}\mathbf{C}^T\mathbf{F} + \boldsymbol{\epsilon}=\mathbf{L^*}\mathbf{F^*}+ \boldsymbol{\epsilon}\\
+    \mathbf{\Sigma}&=\mathbf{L}\mathbf{C}\mathbf{C}^T\mathbf{L}^T + \boldsymbol{\Psi}=\mathbf{L^*}\mathbf{L^*}^T+\boldsymbol{\Psi}
+\end{align}
+Without affecting the communality estimations, there are infinite number of transformation matrices $\mathbf{C}$ resulting in different factor models. To obtain the ``best'' unique solution for the model, external constraints are required. One common placed constraint is factor rotation. Among orthogonal rotation techniques, one of the mostly used is the varimax rotation.
+
+The varimax rotation is performed to determine a transformation matrix $\mathbf{C}$ such that a given factor has some variables that have very high loadings on the factor and some other variables that load very low on it. Varimax rotation achieves this through maximizing the total variance of factor loadings column-wisely. By the means of varimax rotation, the factors become easier to interpret because each factor represents distinct constructs to the most extent.
+
+\subsection{Parallel analysis}
+Technical decisions have to be made for the final dimensionality after factor analysis, \textit{i.e.} the number of factors to extract. The decision is usually based on the eigenvalues and corresponding to select the significant principal components (PC). Commonly used methods are eigenvalue-greater-than-one rule \citep{KaiserHenryF1960TAoE}, looking for an elbow in the scree plot \citep{Cattell} and Horn's parallel analysis \citep{Horn}. The parallel analysis does not tend to over- or under-extract PCs \citep{FranklinScottGibson}, is robust to violation of distribution assumptions \citep{Buja} and is effective at present with statistical software packages \citep{parallel_macro}.
+
+Parallel analysis is a simulation approach. It randomly samples $k$ data sets of the same size as the data set we are studying ($n$ observations and $p$ variables), which consist of independent normally distributed variables. Eigenvalue decomposition is performed for each of these random samples and the mean or median eigenvalues are taken across all $k$ random samples. Since the variables are independent in the random samples, all eigenvalues should be equal to one. However, due to sampling variance, the first $p/2$ averaged eigenvalues are larger than one and the other half are smaller than one. Then the eigenvalues in our data set that are smaller than the corresponding simulated eigenvalues are regarded as noise and can be excluded. The cutoff point can be illustrated as the intersection of two scree plots. \citep{SharmaSubhash1996Amt} 
+
+
+\section{The distributed lag model}
+The effect of environmental exposure might not occur immediately when it was observed, but after some lag in time. The exposure effect in this case is distributed over a time period.
+The distributed lag model (DLM) has been widely used in time series analysis to account for the impact on outcomes of exposure over a time period before the outcome. 
+The outcome at a given time $t$ is explained by past exposures $x_{t-l}$ with $l$ standing for the time elapsed between the occurrence of the exposure and the response. Due to the dependency between exposures in adjacent time points, fitting a DLM might suffer from multicollinearity problem \citep{DLM_MORT_DISPL}. Remedy strategies have been applied to this problem by imposing constraints on coefficient estimates such as polynomial in lags \citep{POLY_DLM} or as constants withing lag intervals \citep{DLM_sensitivity}, or by applying non-parametric smoothing approach \citep{GAM}, \textit{etc.} 
+
+A generalization and development of these models is the distributed lag nonlinear models (DLNMs). 
+The DLNM works through defining a cross-basis function, which is a combination of two sets of basis functions: one for modelling the exposure-response shape and the other for the lag-response relationship. The two associations are thus simultaneously estimated in one and the same model. In both dimensions the relationships could be specified as linear, polynomial, piece-wise parameterized or spline functions. This model frame also allows fitting a generalized linear model (GLM) by applying a monotonic link function on the mean of response \citep{GasparriniA_Dlnm}. 
+
+In order to specify the gestational-week-level association between the methylation profile of imprinted genes at birth and the prenatal PM\textsubscript{2.5} exposure, we used the DLNM \citep{DLNM} in this analysis. 
+In the traditional applications of DLNM for modelling acute health effects, knots in the lag space are set in the log scale of time to allow more flexibility at shorter lags. In this analysis, we specified for the lag-response space a natural cubic spline with equally spaced knots instead. The degree of freedom (DF) of the natural cubic spline function was set to 5 according to a previous study \citep{telomere} with 3 inner knots equally spaced along the original lag scale (week 1 to week 40) and the spline was specified including an intercept. We also performed a sensitivity analysis by altering the number of knots for the natural cubic spline function along lags.  
+The exposure-response association was assumed to be linear. 
+%Therefore, the model used here is actually termed a distributed lag linear model. 
+
+\subsection{Mathematical notation of the model}
+\label{sec:dlm_math}
+The general form of the DLM model is
+% \begin{align}
+% \label{eq:time-series}
+%     g(\mu_t)=\alpha + \sum^{J}_{j=1}{s_j(\mathbf{x}_{tj};\boldsymbol{\beta}_j)}+\sum^{K}_{k=1}{\gamma_kz_{tk}}
+% \end{align}
+\begin{align}
+\label{eq:time-series}
+    g(\mu_t)=\alpha + {s(\mathbf{x}_{t};\boldsymbol{\beta})}+{\boldsymbol{\gamma}\mathbf{z}_{t}}
+\end{align}
+where $\mu_t$ is the mean of response $Y$ at time $t$, which stood for the factor scores obtained from the factor analysis for our study. In the context of the GLMs, $Y_t$ is assumed to follow a distribution from the exponential family. The link function, $g(\cdot)$, used in the present study was the identity link function, corresponding to a Gaussian model. Variable vector $\mathbf{z}_{t}$ denotes the covariates with coefficient $\boldsymbol\gamma$, assumed to have linear relationship with the response.
+
+In equation~\ref{eq:time-series}, the function $s(\mathbf{x}_{t}; \boldsymbol{\beta})$ denotes the relationship between exposure $x_{t}$ and response, parameterized by $\boldsymbol{\beta}$.
+We assume linear relationship between exposure and response, so that function $s$ can be written as
+\begin{align}
+\label{eq:exp-resp}
+    s(\boldsymbol{x}_t;\boldsymbol{\beta})=\boldsymbol{x}_t^T\boldsymbol{\beta}
+\end{align}
+
+To model lagged effects instead of acute effects, the function $s(\boldsymbol{x}_{t}; \boldsymbol{\beta})$ is expanded to involve also the delayed effects of the exposure $x_{t}$. This results in a vector of exposures 
+\begin{align}
+\label{eq:lag-vector}
+\boldsymbol{q}_t=    [\boldsymbol{x}_{t},\boldsymbol{x}_{t-1},\dots,\boldsymbol{x}_{t-l},\dots,\boldsymbol{x}_{t-L}]^T
+\end{align}
+where $l=0,1,\dots,L$. Constraints are applied on the parameters with a natural cubic spline function describing the smoothed non-linear trend along lags.
+To denote the shape of distributed effects along lags, the function $s$ is written as
+\begin{align}
+\label{eq:lag-resp}
+    s(\boldsymbol{x}_t;\boldsymbol{\eta})=\boldsymbol{q}_t^T\boldsymbol{C}\boldsymbol{\eta}
+\end{align}
+with $\boldsymbol{C}$ a $(L+1)\times\upsilon_l$ matrix of basis variables derived by applying the natural cubic spline. The dimension $\upsilon_l$ is equal to DF. $\boldsymbol{\eta}$ is the corresponding vector of parameters.
+
+The cross-basis is defined by combining the basis functions in equation~\ref{eq:exp-resp} and equation~\ref{eq:lag-resp}:
+\begin{align}
+\label{eq:cross-basis}
+    s(\boldsymbol{x}_t;\boldsymbol{\eta})=\sum^{\upsilon_x}_{j=1}\sum^{\upsilon_l}_{k=1}\boldsymbol{r}_{tj\cdot}\boldsymbol{c}_{\cdot k} \eta_{jk}
+\end{align}
+%The basis function for exposure-response relationship is simply a linear function; the basis function for lag-response relationship is a natural cubic splines.  
+The lagged exposure vector $\mathbf{r_{tj\cdot}}$ is transformed from the $j$-th basis function in the exposure dimension, which is the $x_{tj}$ itself. Since PM\textsubscript{2.5} was the only considered exposure, here we had $\upsilon_x=1$. And $\upsilon_l$ is equal to 5 as mentioned above. Then the function $s$ is simplified as
+\begin{align}
+\label{eq:cross-basis_simple}
+    s(\boldsymbol{x}_t;\boldsymbol{\eta})=\sum^{5}_{k=1}\boldsymbol{q}_{t\cdot}\boldsymbol{c}_{\cdot k}\eta_k=\boldsymbol{w}_{t\cdot}^T\boldsymbol{\eta}
+\end{align}
+with $\boldsymbol{w}_t\cdot$ the vector obtained by transforming $\boldsymbol{x}_t$ through the $\upsilon_x \times \upsilon_l = 1 \times 5$ cross-basis functions. A matrix $\boldsymbol{W}$ containing $\boldsymbol{w}_{t\cdot}$ as its rows is termed as the cross-basis matrix. 
+
+The parameter estimates $\hat{\boldsymbol{\beta}}$ and $\hat{\boldsymbol{\eta}}$ are linked through:
+\begin{align}
+\label{eq:para_link}
+    \hat{\boldsymbol{\beta}}&=\boldsymbol{C}\hat{\boldsymbol{\eta}},\\ \nonumber
+    V(\boldsymbol{\beta})&=\boldsymbol{C}V(\hat{\boldsymbol{\eta}})\boldsymbol{C}^T
+\end{align}
+However, the complex parameterization is not easy for interpretation as in other GLMs. We relied on graphical presentations of the model estimates by 3-D plots, as well as 2-D plots which illustrated the coefficient estimates at different lags fixing a 5 \si{\micro\gram/\metre^3} increase in the linear exposure dimension. Cumulative effects were estimated for the 3 trimesters (weeks 1-13 as trimester 1, weeks 14-26 as trimester 2 and weeks 28-40 as trimester 3) and for the whole pregnancy over weeks 1-40, respectively.
+
+
+
+\section{Linear mixed-effects model}
+
+\subsection{Random intercept effect}
+
+A multi-level data structure is identified in this study due to technical facts in the methylation array. As mentioned in Section~\ref{sec:data}, the array in batches resulted in dependence among measurements of different samples. The batch effect or so-called positional effect has been evaluated and revealed in previous studies \citep{Jiao153858} thus it is important not to ignore this effect on methylation measurements. However, it was not of our interest to compare samples from different array chips and we would like to spend the least degree of freedom on estimating them. Besides, the chips and detectors used during the array can be regarded as randomly sampled from their population. Therefore, it is justified to treat the technical effects as random effects. 
+
+Random effects were taken into account based on two technical variables: each chip (``sample plate'') with 12 samples on it, and the position on the chip (``sentrix position''). Since the position on the chip corresponded to signal detectors which did not change through the array,
+the two technical variables are independent from each other, leading to a non-hierarchical cross-classified multilevel structure in the data, with each individual cord blood sample belonging to simultaneously one of the chips and one of the chip positions, as illustrated in Figure~\ref{fig:multilevel}.
+Both random effects are included to explain the variation of intercept in the linear random-intercept models.
+At the same time, all covariates and exposure variables are included in the model as fixed effects.
+
+\begin{figure}[htp!]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/multilevel.png}
+    \caption{The cross-classified structure in data due to technical variables.}
+    \label{fig:multilevel}
+\end{figure}
+
+
+Since models without random effects are easier to interpret, we would like to know whether the random effects can be omitted. The exact likelihood ratio test (LRT) was performed in order to formally test the presence of random effects. Regarding a certain random effect $u$, which is assumed to distribute as $N(0,\sigma_U^2)$, the hypotheses are $H_0:\sigma_U^2=0$ versus $H_A:\sigma_U^2>0$. The distribution of the test statistic (LRT or restricted LRT) might be asymptotically a mixture of $\chi^2_q$'s. Alternatively, the exact finite sample distribution can be simulated with better asymptotic results \citep{CrainiceanuCiprianM.2004Lrti}.
+
+\subsection{Model specification}
+In order to account for the effect of technical factors, we applied the random intercept multilevel model, allowing variation at the sample plate level and the sentrix position level. The outcome variable $Y$ denoted one of the factor scores after applying factor analysis. Observation (corresponding to a mother-newborn pair) $i$ was nested within a sample plate (denoted $j_1$) and within a sentrix position (denoted $j_2$). The membership of observation $i$ was thus labelled as $i(j_1,j_2)$. The outcome of this observation was modelled as
+\begin{align}
+    y_{i(j_1,j_2)} & = \beta_{0i(j_1,j_2)}+ \mathbf{w}_{i(j_1,j_2)}^T\boldsymbol{\eta} + \mathbf{z}_{i(j_1,j_2)}^T\boldsymbol{\gamma}  + \epsilon_{i(j_1,j_2)}\\ \nonumber
+   \beta_{0i(j_1,j_2)} &=\beta_0 + u_{0j_1} + u_{0j_2}
+\end{align}
+where $\mathbf{w}_{i(j_1,j_2)}$ denoted the cross-basis vector and $\mathbf{z}_{i(j_1,j_2)}$ the covariates vector of observation $i$, parameterized by $\boldsymbol{\eta}$ and $\boldsymbol{\gamma}$ respectively. The dimension of vector $\mathbf{w}_{i(j_1,j_2)}$ was $5\times 1$ according to section~\ref{sec:dlm_math}. Covariates vector $\mathbf{z}_{i(j_1,j_2)}$ consisted of variables characterizing the mothers and newborns mentioned in section~\ref{sec:data}: maternal age, pre-pregnancy BMI, educational level, smoking status and parity; newborn's gender, gestational age, birth date, birth season and ethnicity. All categorical variables were contrast-coded, and all continuous variables except birth date were centered around the mean. Random effects $u_{0j_1}$ and $u_{0j_2}$ stood for the sample plate-specific and sentrix position-specific deviations, respectively, from the global mean intercept $\beta_0$. And $\epsilon_{i(j_1,j_2)}$ was the observation-specific random error term.
+
+
+\section{Robust estimator}
+Data collected in real life frequently contain outliers that deviate from the general pattern of the data. The outliers can adversely affect the maximum-likelihood (ML) estimates of regression model coefficients as well as their variances. In multiple regression, especially with mixed effects, the influence of outliers is more complex because the contamination could occur in any variable in model and at any of the levels. We thus applied a robust estimation for the linear mixed-effects model which is based on the M-estimator with bounded $\psi$-function.
+
+The M-estimator is a generalization of ML estimator constructed using Huber loss function (a $\rho$-function) of residuals, which is quadratic around zero within $[-k,k]$ and linear outside the region \citep{HuberPeterJ2009Rs}. Larger tuning parameter $k$ yields estimates closer to the restricted maximum likelihood (REML) estimates used in mixed models estimation, which is more efficient but less robust than applying a smaller $k$ \citep{JSSv075i06}.
+The first derivative of the Huber $\rho$-function is the Huber $\psi$-function, which is linear within $[-k,k]$ and flat outside. This $\psi$-function is used to calculate the robustness weights for observations or random effects. Thereby, observations or random effects with large absolute residuals are given low robustness weights.
+
+In this study, the R package \textit{robustlmm} \citep{JSSv075i06} was used to fit robust linear mixed-effects models.
+Variants of Huber functions and different tuning parameters are there to choose from, specified separately for fixed effects, random effects, as well as the covariance parameters. In this analysis, we started with the smoothed Huber $\psi$-function and squared robustness weights providing 95\% estimation efficiency, and then in a sensitivity analysis adjusted the tuning parameter $k$ to obtain higher robustness with lower estimation efficiency. 
+
+\section{Multiple testing correction}
+Although dimension reduction technique has been applied in this study, there are still a number of common factors each as a response variable at the left hand side of the regression models. This led to a same regression repeated multiple times. In order to obtain a family wise error rate (FWER) of $\alpha \leq 0.05$ when fitting the DLM for each of the $m$ extracted factors related to one imprinted gene, we applied the Šidák correction on individual type I error rate:
+\begin{align}
+     {\displaystyle\alpha_{SID}=1-(1-\alpha )^{\frac {1}{m}}}
+\end{align}
+with the corresponding confidence interval $100(1-\alpha)^{\frac{1}{m}}\%$. This method is valid for independent multiple testings. \citep{sidak} 
+
+%\section{Logistic regression and Bayesian regularization}
+%To meet the secondary objective of this study, we concerned about neonatal health issue regarding their birth weights. Low birth weight (LBW) is defined as the birth weight of $\leq 2499$ \si{\gram}. We conducted a logistic regression of the dichotomous outcome of LBW on the cross-basis of PM\textsubscript{2.5} conditioned on other covariates. However, difficulties in model estimation exist in our case. Firstly, complete separation or quasi-complete separation in data lead to infinite maximum likelihood and unstable estimates for the model parameters\citep{HeinzeGeorg2002Astt}. Second, LBW in our data set is a rare event so that logistic regression encounters the small-sample bias. To address both issues, we decided to perform logistic regression with prior information on the parameters as a regularization, in the manner of Bayesian inference. The method adopted here\citep{weakpriorglm} add a weakly informative prior based on t-distribution onto the coefficients for standardized predictors. 
+
+\section{Statistical softwares}
+Data processing and analysis were conducted in R (version 3.5.1) and SAS 9.4 (SAS Institute, Cary NC).
+
+PROC FACTOR in SAS and a parallel analysis macro \citep{parallel_macro} were used for factor analysis.
+
+Descriptive plots were created using R packages \textit{ggplot2} \citep{ggplot2}, \textit{GGally} \citep{ggally} and \textit{car} \citep{car}. 
+
+DLM model fitting was performed with the R package \textit{dlnm} \citep{DLNM} for constructing the cross-basis and model prediction. 
+R package \textit{RLRsim} \citep{RLRsim} was used for exact finite sample LRT for presence of random effects.
+R package \textit{robustlmm} \citep{JSSv075i06} was used for robust linear mixed model estimation. 
+%The R function bayesglm from package \textit{arm}\citep{arm_bayesglm} was used to apply Bayesian regularization.
+
+\newpage
+

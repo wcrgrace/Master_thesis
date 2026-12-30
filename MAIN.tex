@@ -1,0 +1,138 @@
+
+\RequirePackage{fix-cm}
+\documentclass[12pt,a4paper,twoside]{book}
+
+% useful packages
+\usepackage[english]{babel}
+\usepackage{graphicx,xcolor,textpos}
+\usepackage{colortbl}
+\usepackage{helvet}
+\usepackage{textcomp}
+\usepackage[font=small,labelfont=bf, width=\textwidth]{caption}
+\usepackage{lipsum}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{multicol}
+\usepackage[authoryear, round]{natbib}
+\usepackage{emptypage}
+\usepackage{siunitx}
+\usepackage[utf8]{inputenc}
+\graphicspath{ {Figures/} }
+\usepackage{pdflscape}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{adjustbox}
+\usepackage{rotating}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{etoolbox}
+
+% instellingen voor hoofdstuknummering en inhoudstafel
+\setcounter{secnumdepth}{2} % numbering to which subsection?
+\setcounter{tocdepth}{2} % Hoe diep moet onze table of contents (toc)  gaan?
+
+\newcommand*\cleartoleftpage{%
+  \clearpage
+  \ifodd\value{page}\hbox{}\newpage\fi
+}
+
+% page settings
+\topmargin -10mm
+\textwidth 160truemm
+\textheight 240truemm
+\oddsidemargin 0mm
+\evensidemargin 0mm
+
+% define colours
+\definecolor{green}{RGB}{172,196,0}
+\definecolor{bluetitle}{RGB}{29,141,176}
+\definecolor{blueaff}{RGB}{0,0,128}
+\definecolor{blueline}{RGB}{82,189,236}
+
+% define units for the text blocks
+\setlength{\TPHorizModule}{1mm}
+\setlength{\TPVertModule}{1mm}
+
+% glossaries
+\usepackage[acronym]{glossaries}
+%Here we define a set of example acronyms
+
+
+
+
+
+% Hier begint het eigenlijke document
+\begin{document}
+% FRONT MATTER
+\frontmatter
+\input{Coverpage.tex} \cleardoublepage 
+
+\rmfamily
+
+\input{Copyrights.tex} \cleardoublepage
+\setcounter{page}{0}
+\pagenumbering{roman}
+
+\input{Foreword.tex} \clearpage{\pagestyle{plain}\cleardoublepage}
+%Generate List of Abbreviations
+%\printacronym
+\input{Acronym.tex}
+\clearpage
+
+\input{Summary.tex} \cleardoublepage
+
+\addcontentsline{toc}{chapter}{Contents}
+\tableofcontents %\cleardoublepage
+\listoffigures
+\listoftables
+% MAIN MATTER
+\mainmatter
+\setcounter{page}{0}
+\pagenumbering{arabic}
+
+\input{Introduction.tex} \cleardoublepage
+\input{Methods.tex} \cleardoublepage
+\input{Results.tex} \cleardoublepage
+\input{Discussion.tex} \cleardoublepage
+%\input{Conclusions.tex} \cleardoublepage
+% BACK MATTER (is dit zelfs een woord?)
+\addcontentsline{toc}{chapter}{Bibliography}
+%\begin{multicols}{2}
+\bibliographystyle{unsrtnat}
+\bibliography{Bibliography.bib}
+%\end{multicols}
+\cleardoublepage
+
+
+\addcontentsline{toc}{chapter}{Appendix}
+\appendix
+\pretocmd{\chapter}{%
+  \clearpage
+  \pagenumbering{arabic}%
+  \renewcommand*{\thepage}{\thechapter\arabic{page}}%
+}{}{}
+\chapter{Supplementary outputs}
+\input{Appendix.tex}
+
+\cleartoleftpage{} % zorgt dat de achterflap op een even pagina staat
+\input{Backpage.tex}
+
+
+
+
+
+% ----------------------- Eigenlijke thesis -----------------------
+% Vanaf de inleiding/het eerste hoofdstuk.
+% -----------------------------------------------------------------
+\setcounter{page}{0}
+\pagenumbering{arabic}
+
+
+\newpage
+
+
+
+\end{document}

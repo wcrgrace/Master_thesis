@@ -1,0 +1,522 @@
+\chapter{Results}
+\section{Descriptive analysis of data}
+
+\subsection{Sample characteristics}
+
+Details of the characteristics of the mother-newborn pairs are summarized in Table~\ref{tbl:summary_statistics_newborn} and Table~\ref{tbl:summary_statistics_mothers}. Categorical variables were summarized with counts and percentage in each category. Numerical variables were described with mean, standard deviation (SD) and quartiles. The gestational age was summarized in both ways. The date of birth was calculated as the difference between \text{the actual date of birth} and \text{the first date of birth in data}. 
+
+The ratio of male to female newborns was nearly 1:1 and 89.5\% of them were European. The mean (SD) of infants' gestational age was 39.1 (1.7) weeks and 15 were preterm birth ($<37$ weeks). Among the 190 mothers, 51.6\% had higher education and 14.2\% had lower level education. 64.7\% of the mothers never smoked and 13.7\% even smoked during pregnancy. 54.7\% of the mothers were primiparous. The mean (SD) age of mothers was 29.3 (4.3) years and mean (SD) pre-pregnancy BMI was 24.2 (4.2) \si{\kilo\gram/\metre^2}.
+
+%Figure~\ref{fig:scatter_covariates} illustrates the distribution of each variable and their pairwise relationship in the form of density curve and scatter plot, respectively. The scatter plot of birth weight (``WgtB2") and gestational age (``GestW") suggests some linearity. Correlation also seem to exist between season and date of birth. other plots do not show clear patterns. Except birth weight, all these variables were included in analysis as covariates.
+
+\begin{landscape}
+\begin{table}\footnotesize
+\centering
+\caption{Characteristics of the 190 newborns.}
+\label{tbl:summary_statistics_newborn}
+\begin{tabular}{rcllllll} 
+\toprule
+\multicolumn{1}{c}{\textbf{Characteristics}}                                                                             & \textbf{N (\%)}      & \multicolumn{1}{c}{\textbf{Mean (SD)}} & \multicolumn{1}{c}{\textbf{Minimum}} & \multicolumn{1}{c}{\textbf{1st quartile}} & \multicolumn{1}{c}{\textbf{Median}} & \multicolumn{1}{c}{\textbf{3rd quartile}} & \multicolumn{1}{c}{\textbf{Maximum}}  \\ 
+\hline
+\multicolumn{1}{l}{\textbf{Gender}}                                                                                      & \multicolumn{1}{l}{} &                                        &                                      &                                           &                                     &                                           &                                       \\
+male                                                                                                                     & 98 (51.6)           &                                        &                                      &                                           &                                     &                                           &                                       \\
+female                                                                                                                   & 92 (48.4)           &                                        &                                      &                                           &                                     &                                           &                                       \\ 
+\hline
+\multicolumn{1}{l}{\textbf{Ethnicity}}                                                                                   & \multicolumn{1}{l}{} &                                        &                                      &                                           &                                     &                                           &                                       \\
+European                                                                                                                 & 170 (89.5)          &                                        &                                      &                                           &                                     &                                           &                                       \\
+non-European                                                                                                             & 20 (10.5)           &                                        &                                      &                                           &                                     &                                           &                                       \\ 
+\hline
+\multicolumn{1}{l}{\textbf{Season of birth}}                                                                             & \multicolumn{1}{l}{} &                                        &                                      &                                           &                                     &                                           &                                       \\
+winter                                                                                                                   & 42 (22.1)           &                                        &                                      &                                           &                                     &                                           &                                       \\
+spring                                                                                                                   & 82 (43.2)           &                                        &                                      &                                           &                                     &                                           &                                       \\
+summer                                                                                                                   & 26 (13.7)           &                                        &                                      &                                           &                                     &                                           &                                       \\
+autumn                                                                                                                   & 40 (21.1)           &                                        &                                      &                                           &                                     &                                           &                                       \\ 
+\hline
+\multicolumn{1}{l}{\textbf{Gestational age (weeks)}}                                                                     & \multicolumn{1}{l}{} & \multicolumn{1}{c}{39.1 (1.7)}       & \multicolumn{1}{c}{31}               & \multicolumn{1}{c}{39}                    & \multicolumn{1}{c}{40}              & \multicolumn{1}{c}{40}                    & \multicolumn{1}{c}{41}                \\
+\textless{}37                                                                                                            & 15 (7.9)            &                                        &                                      &                                           &                                     &                                           &                                       \\
+37                                                                                                                       & 6 (3.2)             &                                        &                                      &                                           &                                     &                                           &                                       \\
+38                                                                                                                       & 26 (13.7)           &                                        &                                      &                                           &                                     &                                           &                                       \\
+39                                                                                                                       & 46 (24.2)           &                                        &                                      &                                           &                                     &                                           &                                       \\
+40                                                                                                                       & 72 (37.9)           &                                        &                                      &                                           &                                     &                                           &                                       \\
+41                                                                                                                       & 25 (13.2)           &                                        &                                      &                                           &                                     &                                           &                                       \\ 
+\hline
+\multicolumn{1}{l}{\begin{tabular}[c]{@{}l@{}}\textbf{Date of birth (days)}\end{tabular}} & \multicolumn{1}{l}{} & \multicolumn{1}{c}{207 (102)}    & \multicolumn{1}{c}{0}                & \multicolumn{1}{c}{113}                   & \multicolumn{1}{c}{233}           & \multicolumn{1}{c}{302}                   & \multicolumn{1}{c}{335}               \\ 
+\bottomrule
+\end{tabular}
+\end{table}
+\end{landscape}
+
+\begin{landscape}
+\begin{table}\footnotesize
+\centering
+\caption{Characteristics of the 190 mothers.}
+\label{tbl:summary_statistics_mothers}
+\begin{tabular}{rcllllll} 
+\toprule
+\multicolumn{1}{c}{\textbf{Characteristics}}                                                                             & \textbf{N (\%)}      & \multicolumn{1}{c}{\textbf{Mean (SD)}} & \multicolumn{1}{c}{\textbf{Minimum}} & \multicolumn{1}{c}{\textbf{1st quartile}} & \multicolumn{1}{c}{\textbf{Median}} & \multicolumn{1}{c}{\textbf{3rd quartile}} & \multicolumn{1}{c}{\textbf{Maximum}}  \\ 
+\hline
+\multicolumn{1}{l}{\textbf{Educational level}}                                                                           & \multicolumn{1}{l}{} &                                        &                                      &                                           &                                     &                                           &                                       \\
+low                                                                                                                      & 27 (14.2)           &                                        &                                      &                                           &                                     &                                           &                                       \\
+middle                                                                                                                & 65 (34.2)           &                                        &                                      &                                           &                                     &                                           &                                       \\
+high                                                                                                                   & 98 (51.6)           &                                        &                                      &                                           &                                     &                                           &                                       \\ 
+\hline
+\multicolumn{1}{l}{\textbf{Smoking status}}                                                                              & \multicolumn{1}{l}{} &                                        &                                      &                                           &                                     &                                           &                                       \\
+never smoker                                                                                                             & 123 (64.7)          &                                        &                                      &                                           &                                     &                                           &                                       \\
+former smoker                                                                                         & 41 (21.6)           &                                        &                                      &                                           &                                     &                                           &                                       \\
+smoker                                                                                                  & 26 (13.7)           &                                        &                                      &                                           &                                     &                                           &                                       \\ 
+\hline
+\multicolumn{1}{l}{\textbf{Parity}}                                                                                      & \multicolumn{1}{l}{} &                                        &                                      &                                           &                                     &                                           &                                       \\
+primiparous                                                                                                              & 104 (54.7)          &                                        &                                      &                                           &                                     &                                           &                                       \\
+secundiparous                                                                                                            & 59 (31.1)           &                                        &                                      &                                           &                                     &                                           &                                       \\
+multiparous                                                                                                              & 27 (14.2)           &                                        &                                      &                                           &                                     &                                           &                                       \\ 
+\hline
+\multicolumn{1}{l}{\textbf{Age (years)~ ~} ~ ~~}                                                                         & \multicolumn{1}{l}{} & \multicolumn{1}{c}{29.3 (4.3)}       & \multicolumn{1}{c}{18}              & \multicolumn{1}{c}{27}                    & \multicolumn{1}{c}{29}              & \multicolumn{1}{c}{32}                    & \multicolumn{1}{c}{43}                \\ 
+\hline
+\multicolumn{1}{l}{\textbf{Pre-pregnancy BMI (\si{\kilo\gram/\metre^2})}}                                                                   & \multicolumn{1}{l}{} & \multicolumn{1}{c}{24.2 (4.2)}       & \multicolumn{1}{c}{16.8}            & \multicolumn{1}{c}{21.1}                 & \multicolumn{1}{c}{23.9}           & \multicolumn{1}{c}{26.3}                 & \multicolumn{1}{c}{41.0}             \\
+\bottomrule
+\end{tabular}
+\end{table}
+\end{landscape}
+
+% \begin{landscape}
+% \begin{figure}
+%     \centering
+%     \includegraphics[width=1.35\textwidth]{Figures/covariates_scatter2.png}
+%     \caption{A scatter plot matrix of the mother-newborn characteristic variables. ``Sex": gender of newborns. ``Ethn": ethnicity of newborns. ``diplM2": education level of mothers. ``AgeM2": age of mothers. ``GestW'': gestational age. ``BMIM2": pre-pregnancy of mothers. ``WgtB2'': birth weight. ``smoke": smoking status of mothers. ``ParityCat": parity categories. ``SeasonDel": season of birth. ``DateDel": date of birth.}
+%     \label{fig:scatter_covariates}
+% \end{figure}
+% \end{landscape}
+
+\subsection{PM\textsubscript{2.5} measurements}
+
+The summary of PM\textsubscript{2.5} concentrations is given in Table~\ref{tbl:summary_pm25}.
+%In the last histograms, there is a clear zero-inflation because of the missing values due to delivery before 40 weeks.
+The correlation structure between weekly average PM\textsubscript{2.5} levels is displayed in Figure~\ref{fig:pm25_corr_heatmap} with a heatmap for their pairwise Pearson correlation. Measurements in adjacent weeks are shown to be positively correlated. Some of the correlations were relatively higher others, such as week 34 and week 35. Correlation between non-neighboring gestational weeks were weaker and more common in middle gestation (from week 10 to week 25). 
+The distribution of weekly mean PM\textsubscript{2.5} level is illustrated in Figure~\ref{fig:pm25_hist_mat}. 
+%In this situation, using cross-basis rather than the measurements themselves might reduce the influence of collinearity.
+
+\begin{table}[htp!]\footnotesize
+\centering
+\caption{Summary statistics of weekly average PM\textsubscript{2.5} concentration 
+%across the gestation of all observations and for each trimester separately 
+(unit: \si{\micro\gram/\metre^3}). The missing weekly average PM\textsubscript{2.5} values that were imputed as zero were not counted here.}
+\label{tbl:summary_pm25}
+\begin{tabular}{cccccc} 
+\toprule
+Mean (SD)    & Minimum & 1st quartile & Median & 3rd quartile & Maximum  \\ \hline
+12.97 (8.25) & 1.89    & 7.29         & 10.74  & 16.34        & 91.30    \\ %\hline
+%Trimester 1 & 11.85 (2.22) & 7.41 & 10.08 & 11.80 & 13.41 & 16.80 \\ \hline
+%Trimester 2 & 13.38 (3.52) & 6.95 & 10.37 & 13.17 & 15.56 & 22.44 \\ \hline
+%Trimester 3 & 13.51 (4.14) & 4.45 & 10.23 & 12.75 & 16.30 & 25.68 \\ 
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[htp!]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/pm25_corr_heatmap.png}
+    \caption[The correlation heatmap for weekly average PM\textsubscript{2.5} levels.]{The correlation heatmap for weekly average PM\textsubscript{2.5} levels. Pairwise Pearson correlations are calculated and represented using a colour scale. ``Wk" stands for ``week".}
+    \label{fig:pm25_corr_heatmap}
+\end{figure}
+
+
+\subsection{Methylation measurements}
+We focused on the CpG loci related to two imprinted genes: \textit{IGF2} and \textit{H19}. The missingness for the two genes is summarized in Table~\ref{tbl:missing_cpg}. There were 145 CpG records related to \textit{IGF2} and 109 had complete records. For \textit{H19} gene, 53 out of 62 CpG loci were complete records. The proportions of missing values were not substantial. Imputation methods were not applied because they tend to modify the correlation structure \citep{TaylorSandraL2017Eoio}. We therefore decided to simply exclude the CpG's with incomplete records. Thereby, 109 CpG loci were included for \textit{IGF2} gene and 53 were included for \textit{H19}.
+
+\begin{table}[htp!]\footnotesize
+\centering
+\caption{Distribution of amounts of missing $\beta$-values in \textit{IGF2}- and \textit{H19}-related CpG loci.}
+\label{tbl:missing_cpg}
+\begin{tabular}{lccccccclc} 
+\toprule
+ & \multicolumn{7}{c}{Number of missing values}    &  & \multirow{2}{*}{Total}  \\ 
+\cline{2-8}
+                         & 0   & 1  & 2 & 3 & 4 & 6 & 12                   &  &                          \\ 
+\cline{1-8}\cline{10-10}
+\multicolumn{1}{c}{\textit{IGF2}} & 109 & 26 & 5 & 2 & 1 & 1 & 1                    &  & 145                      \\
+\multicolumn{1}{c}{\textit{H19}}  & 53  & 8  &   &   & 1 &   & \multicolumn{1}{l}{} &  & 62                       \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[htp!]
+    \centering
+    \includegraphics[width=1\textwidth]{Figures/cg_igf2_heatmap.jpg}
+    \caption{The pairwise Pearson correlation heatmap for 109 CpG loci that are related to \textit{IGF2} gene.}
+    \label{fig:corr_igf2_heatmap}
+\end{figure}
+
+The correlation structure of CpG's is illustrated for both genes in Figure~\ref{fig:corr_igf2_heatmap} and Figure~\ref{fig:corr_h19_heatmap} by heatmaps of pairwise Pearson correlations. It can be seen that both genes contained correlated CpG's which is promising for using the factor analysis to model the correlation structure. It is also shown that higher correlations existed among \textit{H19} CpG's than among \textit{IGF2} CpG's.
+
+\begin{figure}[htp!]
+    \centering
+    \includegraphics[width=.8\textwidth]{Figures/cg_h19_heatmap.png}
+    \caption{The pairwise Pearson correlation heatmap for 53 CpG loci that are related to \textit{H19} gene.}
+    \label{fig:corr_h19_heatmap}
+\end{figure}
+
+
+
+%--------------------- factor ------------------------
+\section{Factor solutions}
+
+\subsection{\textit{IGF2} related CpG loci}
+The correlation matrix of $\beta$-values of the 109 CpG's was subject to factor analysis.
+The computation spent 6 iterations for the iterated principal factor analysis to converge. The measure of sampling adequacy KMO=0.79, indicating that the correlation structure among the 109 CpG's was nearly adequate for factorization. In the 109 preliminary eigenvalues there were 24 larger than 1 (Table~\ref{tbl:eigen_igf2}). The scree plot of the eigenvalues is shown in Figure~\ref{fig:scree_igf2}, where an ``elbow" is difficult to identify. The parallel analysis created the overlaid scree plots (Figure~\ref{fig:parallel_igf2}) of these actual eigenvalues and those from a simulation with 1000 sampling iterations. The two curves intersect at ``position" 8. We therefore extracted the first 8 factors to build our factor model. These 8 factors explained 51.2\% of the total variance.
+
+\begin{figure}[htp!]
+    \centering
+    \includegraphics[width=.75\columnwidth]{Figures/parallel_igf2.png}
+    \caption[Parallel analysis plot for \textit{IGF2}.]{Parallel analysis plot for \textit{IGF2}. Blue: actual eigenvalues calculated from data. Red: median of eigenvalues from random samples in the simulation.}
+    \label{fig:parallel_igf2}
+\end{figure}
+
+RMSR of this factor solution was 0.04 and RMS partial was 0.08. The correlations in the data captured by the factor model was satisfactory.
+
+The factor axes underwent varimax rotation, with the resulting factor loadings listed in Table~\ref{tbl:pattern_igf2}. We set a cutoff value of $0.45$ for the absolute value of factor loadings to select the most relevant CpG's to each factor. The locations of the CpG's were visualized on the sequence map of \textit{IGF2} (Figure~\ref{fig:cpgmap_igf2}). Those CpG's without large factor loading ($\text{absolute value}<0.45$) on any factor were not shown. A short sequence upstream was also depicted because most of the Factor2-relevant CpG's and most of the Factor5-relevant CpG's located there, even inside the neighboring gene segment \textit{INS} which is the coding gene for insulin.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{Figures/cpgmap_igf2.png}
+    \caption{Location of the \textit{IGF2} CpG's, with colours indicating the most relevant factors.}
+    \label{fig:cpgmap_igf2}
+\end{figure}
+
+Based on the rotated factor axes, a standardized scoring matrix was used to transform the $\beta$-values of CpG's to factor scores. The number of response variables was reduced from 109 to 8. The resulting 8 factors had symmetric distribution centered around zero (Figure~\ref{fig:igf2_hist}).
+
+\subsection{\textit{H19} related CpG loci}
+
+A similar process of factor analysis was performed for the 53 \textit{H19} CpG's. The measure of sampling adequacy KMO=0.92, indicating sufficient adequacy for analysis. Eigenvalues were listed in Table~\ref{tbl:eigen_h19} and illustrated in Figure~\ref{fig:scree_h19}. The parallel analysis suggested using 6 factors to build the factor model, which explained 64.0\% of the total variance.
+The model RMSR was 0.03 and RMS partial was 0.09. This factor model performed similarly well as that of \textit{IGF2}.
+
+The rotated factor loadings are listed in Table~\ref{tbl:pattern_h19}. Using the cutoff value of $0.45$ for the absolute value of factor loadings, the CpG's are labelled with the most relevant factor on the sequence map of H19 (Figure~\ref{fig:cpgmap_h19}). A short downstream sequence was included where CpG's relevant to Factor1, Factor2 and Factor5 located. 
+
+The $\beta$-values of the CpG's were also transformed into factor scores. Thus, through factor analysis, the dimension of response variable space for \textit{H19} has been reduced from 53 to 6. The resulting 6 factors had symmetric distribution that was centered around zero (Figure~\ref{fig:h19_hist}).
+
+\begin{figure}[htp!]
+    \centering
+    \includegraphics[width=.75\columnwidth]{Figures/parallel_h19.png}
+    \caption[Parallel analysis plot for \textit{H19}.]{Parallel analysis plot for \textit{H19}. Blue: actual eigenvalues calculated from data. Red: median of eigenvalues from random samples in the simulation.}
+    \label{fig:parallel_h19}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=.94\textwidth]{Figures/cpgmap_h19.png}
+    \caption{Location of the \textit{H19} CpG's, with colours indicating the most relevant factors.}
+    \label{fig:cpgmap_h19}
+\end{figure}
+
+%------------------- cross-basis ---------------
+\section{DLM cross-basis}
+\label{sec:cbpm25}
+The weekly mean PM\textsubscript{2.5} concentrations were subject to a transformation on a cross-basis.
+%In defining the cross-basis, we specified linear exposure-response function and a natural cubic spline for lag-response function. 
+This resulted in a $190\times5$ matrix with the 5 columns as the post-transformation exposure variables. The 5-DF cross-basis for PM\textsubscript{2.5} distributed as shown in Figure~\ref{fig:cbpm25_hist_matrix}. It is observed that the cross-basis had a more symmetric distribution compared to the distribution of original measurements in Figure~\ref{fig:pm25_hist_mat}. The correlation between neighboring variables were still high, as shown in Figure~\ref{fig:cbpm25_heatmap_df5}.
+
+
+\begin{figure}[htp!]
+     \centering
+    \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+         \includegraphics[width=\textwidth]{Figures/cbpm25_hist_mat.png}
+         \caption{}
+         \label{fig:cbpm25_hist_matrix}
+     \end{subfigure}
+     \hfill
+     \begin{subfigure}[b]{0.49\textwidth}
+         \centering
+         \includegraphics[width=\textwidth]{Figures/cbpm25_corr_heatmap.png}
+         \caption{}
+         \label{fig:cbpm25_heatmap_df5}
+     \end{subfigure}
+     \caption[The distribution and correlation of PM\textsubscript{2.5} cross-basis variables.]{The distribution and correlation of PM\textsubscript{2.5} cross-basis variables. (a). The histogram of the 5-df PM\textsubscript{2.5} cross-basis. Dashed curves show density fits and dotted curves are reference normal density. (b). The Pearson correlation heatmap of the cross-basis.}
+        \label{fig:cbpm25_df5}
+\end{figure}
+
+
+
+
+%---------------------- rlmmer -----------------------
+
+\section{Robust estimates for DLM with mixed-effects}
+\subsection{Model specification}
+%In order to account for the effect of technical factors, we applied the random intercept model, allowing variation at the sample plate level and the sentrix position level. The outcome variable $Y$ denoted one of the factor scores after applying factor analysis. Observation (corresponding to a mother-newborn pair) $i$ was nested within a sample plate (denoted $j_1$) and within a sentrix position (denoted $j_2$). The membership of observation $i$ was thus labelled as $i(j_1,j_2)$. The outcome of this observation was modelled as
+% \begin{align}
+%     y_{i(j_1,j_2)} & = \beta_{0i(j_1,j_2)}+ \mathbf{w}_{i(j_1,j_2)}^T\boldsymbol{\eta} + \mathbf{z}_{i(j_1,j_2)}^T\boldsymbol{\gamma}  + \epsilon_{i(j_1,j_2)}\\ \nonumber
+%   \beta_{0i(j_1,j_2)} &=\beta_0 + u_{0j_1} + u_{0j_2}
+% \end{align}
+%where $\mathbf{w}_{i(j_1,j_2)}$ denoted the cross-basis vector and $\mathbf{z}_{i(j_1,j_2)}$ the covariates vector of observation $i$, parameterized by $\boldsymbol{\eta}$ and $\boldsymbol{\gamma}$ respectively. The dimension of vector $\mathbf{w}_{i(j_1,j_2)}$ was $5\times 1$ according to section\ref{sec:cbpm25}. Covariates vector $\mathbf{z}_{i(j_1,j_2)}$ consisted of variables characterizing the mothers and newborns, where all categorical variables were contrast-coded, and all continuous variables except birth date (``DateDel") were centered around the mean. Random effects $u_{0j_1}$ and $u_{0j_2}$ stood for the sample plate-specific and sentrix position-specific deviations, respectively, from the global mean intercept $\beta_0$. And $\epsilon_{i(j_1,j_2)}$ was the observation-specific random error term.
+
+The number of outcomes for \textit{IGF2} was 8 (Factor1-Factor8) and that of \textit{H19} was 6 (Factor1-Factor6). The technical factors might affect each individual factor to different extents. Boxplots visualizing the between-sample-plate and between-sentrix-position difference in each factor score are shown in Figure~\ref{fig:box_igf2_plate}, \ref{fig:box_igf2_position}, \ref{fig:box_h19_plate} and \ref{fig:box_h19_position}. For instance in Figure~\ref{fig:box_igf2_plate}, \textit{IGF2} Factor4 score was much higher in observations nested in the fifth sample plate than in other, but the 6 boxes of Factor6 score were located at similar height. 
+The exact LRT was then performed as a formal test for the presence of random effects. The test results suggested keeping sample plate random intercept effect $u_{0j_1}$ for 
+\begin{itemize}
+    \item \textit{IGF2}: Factor1, Factor2, Factor3, Factor4, Factor5, Factor6, Factor7
+    \item \textit{H19}: Factor1, Factor2, Factor4, Factor5, Factor6
+\end{itemize}
+and keeping sentrix position random effect $u_{0j_2}$ for
+\begin{itemize}
+    \item \textit{IGF2}: Factor1, Factor4, Factor8
+    \item \textit{H19}: Factor3, Factor6
+\end{itemize}
+Thus, we fitted 3 types of models with different random effects:
+\begin{table}[htp!]\footnotesize
+\caption{3 types of mixed-effects models}
+\label{tab:3_mixed_model}
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+\multicolumn{1}{c}{Model} & \multicolumn{1}{c}{\textit{IGF2}} & \multicolumn{1}{c}{\textit{H19}} \\ \midrule
+$y_{i(j_1,j_2)} = \beta_0 + u_{0j_1} + \mathbf{w}_{i(j_1,j_2)}^T\boldsymbol{\eta} + \mathbf{z}_{i(j_1,j_2)}^T\boldsymbol{\gamma}  + \epsilon_{i(j_1,j_2)}$ & Factor2, 3, 6, 7 & Factor1, 2, 4, 5 \\
+$y_{i(j_1,j_2)} = \beta_0 + u_{0j_2} + \mathbf{w}_{i(j_1,j_2)}^T\boldsymbol{\eta} + \mathbf{z}_{i(j_1,j_2)}^T\boldsymbol{\gamma}  + \epsilon_{i(j_1,j_2)}$ & Factor8 & Factor3 \\
+$y_{i(j_1,j_2)} = \beta_0 + u_{0j_1} + u_{0j_2} + \mathbf{w}_{i(j_1,j_2)}^T\boldsymbol{\eta} + \mathbf{z}_{i(j_1,j_2)}^T\boldsymbol{\gamma}  + \epsilon_{i(j_1,j_2)}$ & Factor1, 4 & Factor6  \\ \bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[htp!]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/box_igf2_plate.jpg}
+    \caption{Boxplot of \textit{IGF2} factor scores against sample plates.}
+    \label{fig:box_igf2_plate}
+\end{figure}
+
+\begin{figure}[htp!]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/box_igf2_position.jpg}
+    \caption{Boxplot of \textit{IGF2} factor scores against sentrix positions.}
+    \label{fig:box_igf2_position}
+\end{figure}
+
+\begin{figure}[htp!]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/box_h19_plate.jpg}
+    \caption{Boxplot of \textit{H19} factor scores against sample plates.}
+    \label{fig:box_h19_plate}
+\end{figure}
+
+\begin{figure}[htp!]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/box_h19_position.jpg}
+    \caption{Boxplot of \textit{H19} factor scores against sentrix positions.}
+    \label{fig:box_h19_position}
+\end{figure}
+
+The boxplots also indicated that outliers existed at both the observation level and the higher group levels. The data points outside the range between two whiskers were potential outlying observations. When the entire group was deviating from all other groups, the random effect of this group might be an outlier at the group level. For instance, in the boxplot of \textit{H19} Factor2 in Figure~\ref{fig:box_h19_plate}, the fifth sample plate entirely located at a much lower position then the other 5. To incorporate robust estimator but to still reach 95\% asymptotic efficiency, the tuning parameter k for both fixed and random effects were fixed at 1.345 and k for their covariance components were fixed at 2.28, using smoothed Huber $\phi$-function and squared robustness weights \citep{ManuelKoller2016rARP}. 
+
+\subsection{Association between factor scores and PM\textsubscript{2.5} exposure}
+The model estimates were not straightforward to interpret since lag and exposure have been combined as a cross-basis. We therefore displayed the model estimation with the aid of plots. An intuitive way to show the overall picture of lag-exposure-response relationship is a 3-D plot, where a surface of fitted factor score, relative to PM\textsubscript{2.5} concentration of 0, was provided on the whole grid of exposure and lag.  Figure~\ref{fig:3d_h19_f5} takes \textit{H19} Factor5 as an example. It shows a positive association between PM\textsubscript{2.5} and Factor5 at the beginning of gestation and suggests stronger delayed effect for high PM\textsubscript{2.5} concentrations.
+
+\begin{figure}[htp!]
+    \centering
+    \includegraphics[width=.6\textwidth]{Figures/3d_h19_f5.jpg}
+    \caption{3-D plot visualizing \textit{H19} Factor5 scores (relative to scores at zero PM\textsubscript{2.5} concentration) with different PM\textsubscript{2.5} concentrations at different time points of gestation.}
+    \label{fig:3d_h19_f5}
+\end{figure}
+
+Although the 3-D plot illustrated the overall relationship in both dimensions, it did not incorporate how uncertain we were about the estimates. We then showed the 2-D plots with the week-specific effects of a 5 \si{\micro\gram/\metre^3} increase in PM\textsubscript{2.5} on the factor scores. The plots for \textit{IGF2} are shown in Figure~\ref{fig:igf2_pred} and those for \textit{H19} are in Figure~\ref{fig:h19_pred}. The confidence bands were added with adjusted confidence level based on Šidák correction such that the FWER was 0.05 within each gene. For the 8 factors of \textit{IGF2}, the confidence level was adjusted to 0.9936. For the 6 factors related to \textit{H19}, it was adjusted to 0.9915.
+
+\begin{figure}[htp]
+    \centering
+    \includegraphics[width=.85\textwidth]{Figures/igf2_pred.jpg}
+    \caption{Week-specific change in factor scores of \textit{IGF2} for a 5 \si{\micro\gram/\metre^3} increase in PM\textsubscript{2.5} concentration.}
+    \label{fig:igf2_pred}
+\end{figure}
+
+From Figure~\ref{fig:igf2_pred}, we found no effects of 5 \si{\micro\gram/\metre^3} increase in PM\textsubscript{2.5} concentration on the factor scores that were significantly different from zero. Shown by Figure~\ref{fig:h19_pred}, Factor2 of \textit{H19} was negatively associated with PM\textsubscript{2.5} exposure during weeks 27 to 36 with the largest negative effect observed in week 30. In addition, the cumulative effect over trimester 3 was significantly negative, which was -0.52 with the 99.15\% confidence interval $[-0.86, -0.17]$. Factor5 of \textit{H19} showed a significant positive association with PM\textsubscript{2.5} exposure during weeks 5 to 12. The cumulative effect over trimester 1 was significantly larger than zero: 0.73 with 99.15\% confidence interval $[0.05, 1.41]$. The largest positive effect was observed in week 7. 
+%However, since the confidence intervals at all lags overlapped, there were no specific weeks where the association was significantly stronger than in other weeks.
+
+\begin{figure}[htp]
+    \centering
+    \includegraphics[width=.89\textwidth]{Figures/h19_pred.jpg}
+    \caption{Week-specific change in factor scores of \textit{H19} for a 5 \si{\micro\gram/\metre^3} increase in PM\textsubscript{2.5} concentration.}
+    \label{fig:h19_pred}
+\end{figure}
+
+
+
+% --------------- sensitivity -------------------%
+\section{Sensitivity analyses}
+
+\subsection{Adjusting the spline function}
+When constructing the cross-basis, a natural cubic spline with DF=5 and 3 equally spaced inner knots was used. We could increase the DF of spline by adding more knots to increase the flexibility of model fit along the lag space. The following three sets of equally spaced knots were used for comparison:
+\begin{table}[htp!]\footnotesize
+\caption{The knots defining the natural cubic spline basis functions.}
+\label{tab:nc_knots}
+\centering
+\begin{tabular}{@{}lc@{}}
+\toprule
+\multicolumn{1}{c}{Knots (including boundary knots)} & \multicolumn{1}{c}{DF} \\ \midrule
+1, 10.75, 20.5, 30.25, 40 & 5 \\
+1, 7.5, 14, 20.5, 27, 33.5, 40 & 7 \\
+1, 5.875, 10.75, 15.625, 20.5, 25.375, 30.25, 35.125 , 40 & 9 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Based on the 3 sets of knots, the 3 sets of natural cubic spline basis functions are plotted in the left column of Figure~\ref{fig:sens_spline}. The 3 corresponding cross-basis appeared to be different, shown by the correlation heatmaps in the middle column in Figure~\ref{fig:sens_spline}. As DF increased, more higher correlations showed up between neighboring and even non-neighboring cross-basis variables. The corresponding spline fit, shown in Figure~\ref{fig:sens_spline} right column, grew more accurate and flexible as DF increased. 
+
+\begin{figure}[htp!]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/sens_spline.jpg}
+    \caption[Natural cubic spline basis functions with DF=5,7,9 modelling the lag structure, the corresponding cross-basis and the spline fits.]{Natural cubic spline basis functions with DF=5,7,9 modelling the lag structure (left column); the correlation matrix of corresponding cross-basis (middle column); and the fitted curve by the corresponding splines (right column, for the first observation). Top row: DF=5; middle row: DF=7; bottom row: DF=9.}
+    \label{fig:sens_spline}
+\end{figure}
+
+The model estimates for \textit{H19} using a natural cubic spline of DF=5 to model the lag structure was shown previously in Figure~\ref{fig:h19_pred}. The model estimates when DF=7 and DF=9 are shown in Figure~\ref{fig:sens_spline_h19_df7} and Figure~\ref{fig:sens_spline_h19_df9}, respectively. As DF increased, the confidence intervals were generally narrowed, except that the variance was inflated around week 27. When DF=7, the negative effect window on Factor2 was narrowed (week 28 to week 32) and the positive effect on Factor5 was shifted to the left (week 3 to week 11). When DF=9, the effect on Factor2 was shifted to left (week 24 to week 28) and the effect window on Factor5 was narrowed (week 3 to week 9). In terms of the confidence interval, using DF=7 and DF=9 modelled the early and late gestation better than using DF=5. Changing from DF=7 to DF=9 didn't improve the confidence intervals a lot but started to make the fit wiggly. Cumulative estimates for DF=7 and DF=9 were similar to the model using DF=5, comparison shown in Table~\ref{tab:cum_sens_df}.
+
+The residual standard deviations for models with cross-basis of DF=$5,7,9$ are listed in Table~\ref{tab:res_sens_df}. Increasing DF of along lags reduced the residual deviations for \textit{H19} Factor3, 4 and 5 but the amount of decrease was not substantial. The residual of Factor1, 2 and 6, however, increased when using higher DF. The smallest residuals were obtained either with DF=5 (Factor1, 2, 6) or with DF=7 (Factor3, 4, 5).
+
+\begin{figure}[htp!]
+    \centering
+    \includegraphics[width=.89\textwidth]{Figures/sens_spline_h19_df7.jpg}
+    \caption{Week-specific change in factor scores of \textit{H19} for a 5 \si{\micro\gram/\metre^3} increase in PM\textsubscript{2.5} concentration, with the lag structure defined using a natural cubic spline of DF=7.}
+    \label{fig:sens_spline_h19_df7}
+\end{figure}
+
+\begin{figure}[htp!]
+    \centering
+    \includegraphics[width=.89\textwidth]{Figures/sens_spline_h19_df9.jpg}
+    \caption{Week-specific change in factor scores of \textit{H19} for a 5 \si{\micro\gram/\metre^3} increase in PM\textsubscript{2.5} concentration, with the lag structure defined using a natural cubic spline of DF=9.}
+    \label{fig:sens_spline_h19_df9}
+\end{figure}
+
+
+\begin{table}[htbp]\footnotesize
+\caption{The cumulative effects of a 5 \si{\micro\gram/\metre^3} increase in PM\textsubscript{2.5} concentration on \textit{H19} Factor2 and Factor5 over different exposure windows, with the lag structure defined using natural cubic spline functions of different DF.}
+\label{tab:cum_sens_df}
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{1}{l}{} & \multicolumn{3}{c}{\textbf{Change in factor scores (99.15\% CI)}} \\ \cmidrule(l){3-5} 
+ & \multicolumn{1}{c}{\textbf{Exposure window}} & \multicolumn{1}{c}{\textbf{DF=5}} & \multicolumn{1}{c}{\textbf{DF=7}} & \multicolumn{1}{c}{\textbf{DF=9}} \\ \midrule
+\multicolumn{1}{l|}{\multirow{4}{*}{\textbf{Factor2}}} & Overall (1-40 weeks) & -0.55 {[}-1.30, 0.20{]} & -0.58 {[}-1.34, 0.18{]} & -0.63 {[}-1.39, 0.12{]} \\
+\multicolumn{1}{l|}{} & Trimester 1 & 0.15 {[}-0.50, 0.79{]} & 0.26 {[}-0.39, 0.91{]} & 0.23 {[}-0.43, 0.89{]} \\
+\multicolumn{1}{l|}{} & Trimester 2 & -0.15{[}-0.58, 0.28{]} & -0.09 {[}-0.53, 0.36{]} & -0.16 {[}-0.62, 0.29{]} \\
+\multicolumn{1}{l|}{} & Trimester 3 & -0.52 {[}-0.86, -0.17{]} & -0.66 {[}-1.07, -0.26{]} & -0.58 {[}-0.98, -0.17{]} \\ \midrule
+\multicolumn{1}{l|}{\multirow{4}{*}{\textbf{Factor5}}} & Overall (1-40 weeks) & 0.57 {[}-0.24, 1.38{]} & 0.57 {[}-0.25, 1.38{]} & 0.58 {[}-0.23, 1.40{]} \\
+\multicolumn{1}{l|}{} & Trimester 1 & 0.73 {[}0.05, 1.41{]} & 0.79 {[}0.10, 1.47{]} & 0.71 {[}0.01, 1.41{]} \\
+\multicolumn{1}{l|}{} & Trimester 2 & -0.03 {[}-0.41, 1.41{]} & -0.02 {[}-0.49, 0.45{]} & 0.03 {[}-0.45, 0.51{]} \\
+\multicolumn{1}{l|}{} & Trimester 3 & -0.03 {[}-0.41, 0.34{]} & -0.10 {[}-0.53, 0.34{]} & -0.09 {[}-0.52, 0.34{]} \\ \bottomrule
+\end{tabular}
+\end{table}
+
+The same adjustments of DF were applied to \textit{IGF2} and the results are shown in Figure~\ref{fig:sens_spline_igf2_df7} and Figure~\ref{fig:sens_spline_igf2_df9}. The confidence intervals in the middle gestation grew wider when DF increased. Using DF=9 uncovered a significant negative effect of PM\textsubscript{2.5} on Factor5 in week 38. But the fitted curve looked wiggly as it did in \textit{H19}. The residual standard deviations (Table~\ref{tab:res_sens_df}) for most of the factors were raised by increasing cross-basis DF. The lowest residuals were obtained either with DF=5 (Factor6,7,8) or DF=7 (Factor1,2,3,4,5).
+
+\subsection{Tuning the robustness for random effects}
+
+The residual plots in Figure~\ref{fig:res_igf2_1}, \ref{fig:res_igf2_2} and \ref{fig:res_h19} illustrate well-shaped QQ plots of residuals, but suggest modifications to the models regarding random effects. The random effects in models of \textit{IGF2} Factor5 and Factor8 and \textit{H19} Factor1 and Factor4 could be omitted since the QQ plots of random effect were simply horizontal lines. 
+
+For Factor2 of both \textit{IGF2} and \textit{H19}, the random effect of the fifth sample plate located far from the rest. The robustness weight given to \textit{IGF2} Factor2 was 0.00016 while that of the other five factors were 1. The robustness weight given to \textit{H19} Factor2 was 0.0015 while all other five were 1. The QQ plots of random effects suggest that if we leave out sample plate 5 when modelling Factor2 of both genes, the random effect of sample plate could then be omitted. We identified all observations of the fifth sample plate as vertical outliers, consistent with the boxplots in Figure~\ref{fig:box_igf2_plate} and Figure~\ref{fig:box_h19_plate}. The fifth sample plate appeared to be deviating from others also for Factor4 of \textit{IGF2} with the robustness weight of 0.041. 
+
+Outlying random effects were also suggested for other factors: sentrix position 11 and 12 in \textit{IGF2} Factor1, sentrix position 12 in \textit{H19} Factor3 and sample plate 3 in \textit{H19} Factor6. But these were not extreme outliers compared to sample plate 5 as mentioned above, since the robustness weights were larger than 0.10.
+
+When choosing the robustness parameters, we have set the robustness tuning parameters such that estimation efficiency reached 95\%. From the residual plots we could see that the influence of outliers has been attenuated in model estimation. We would like to compare the robust estimator with classic estimator and see if we could further increase the robustness to extreme outliers. 
+
+In estimating the model for \textit{H19} Factor2, the robustness weight given to the sample plate 5 was 0.0015 while others were 1. We built another estimator where the tuning parameter for $\sigma_u$ was $k=1.69$, so that the estimation was more robust to the outlying random effect. The efficiency was at the mean time decreased to 85\% for $\sigma_u$ \citep{ManuelKoller2016rARP}. The tuning parameters for other coefficients and variance components stayed unchanged. Together with the estimates from non-robust (``classic") linear mixed-effects model, the model estimates are summarized in Table~\ref{tab:sens_h19_robust}. When robustness to outlying random effects was adjusted to a higher level (k=1.69, ``robust2''), the between-sample-plate difference was less influenced by the outliers. Whereas in the ``classical'' model the deviation of the outlier was regarded normally as a random between-group variation. The residual variance decreased in the robust models because the robust models also have increased robustness against the influential observations compared to the ``classical '' model. 
+Most of the coefficients estimates in ``classical'' model were largely different from the two robust models. Between the two robust models, however, differences in coefficient and variance estimates were minimal.
+
+
+\begin{table}[htbp]\footnotesize
+\caption[The model estimates for \textit{H19} Factor2 by models with different robustness.]{The model estimates for \textit{H19} Factor2. Classic: linear mixed-effects model. Robust1: robust linear mixed-effects model with k=2.28. Robust2: robust linear mixed-effects model with k=1.69.}
+\label{tab:sens_h19_robust}
+\centering
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{\textbf{Classical}} & \multicolumn{1}{c}{\textbf{Robust1}} & \multicolumn{1}{c}{\textbf{Robust2}} \\ \midrule
+\multicolumn{1}{l}{\textbf{Coefficients (Std. Error)}} & \multicolumn{1}{l}{} & \multicolumn{1}{l}{} & \multicolumn{1}{l}{} \\
+(Intercept) & 0.171(1.038) & 2.538 (0.783) & 2.558 (0.778) \\
+cbpm25v1.l1 & 0.0004 (0.005) & 0.0001 (0.005) & -0.00003 (0.005) \\
+cbpm25v1.l2 & 0.003 (0.006) & -0.001 (0.006) & -0.001 (0.006) \\
+cbpm25v1.l3 & -0.010 (0.006) & -0.015 (0.006) & -0.015 (0.006) \\
+cbpm25v1.l4 & -0.003 (0.006) & -0.002 (0.006) & -0.002 (0.006) \\
+cbpm25v1.l5 & 0.001 (0.005) & -0.004 (0.005) & -0.004 (0.005) \\
+Sex2 & 0.111 (0.121) & 0.116 (0.124) & 0.118 (0.124) \\
+GestW & 0.034 (0.052) & 0.072 (0.052) & 0.072 (0.052) \\
+AgeM2 & -0.011 (0.015) & -0.016 (0.016) & -0.016 (0.016) \\
+BMIM2 & 0.028 (0.015) & 0.031 (0.015) & 0.031 (0.015) \\
+smoke1 & 0.078 (0.150) & 0.022 (0.154) & 0.015 (0.154) \\
+smoke2 & -0.103 (0.195) & -0.101 (0.201) & -0.106 (0.202) \\
+diplM21 & -0.390 (0.198) & -0.389 (0.203) & -0.389 (0.203) \\
+diplM22 & -0.408 (0.211) & -0.279 (0.217) & -0.278 (0.217) \\
+Ethn1 & 0.098 (0.206) & -0.077 (0.210) & -0.074 (0.211) \\
+ParityCat2 & -0.010 (0.142) & 0.024 (0.146) & 0.027 (0.146) \\
+ParityCat3 & -0.296 (0.204) & -0.074 (0.210) & -0.075 (0.210) \\
+DateDel & 0.001 (0.003) & -0.003 (0.003) & -0.003 (0.003) \\
+SeasonDel2 & 0.446 (0.331) & 0.569 (0.318) & -0.577 (0.315) \\
+SeasonDel3 & -0.188 (0.623) & -1.187 (0.594) & -1.197 (0.593) \\
+SeasonDel4 & 0.158 (0.520) & -0.826 (0.483) & -0.834 (0.481) \\ \midrule
+\multicolumn{1}{l}{\textbf{Variance components}} & \multicolumn{1}{l}{} & \multicolumn{1}{l}{} & \multicolumn{1}{l}{} \\
+(Intercept) $|$ Sample\_Plate & 1.516 & 0.121 & 0.087 \\
+Residual & 0.786 & 0.752 & 0.753 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+The effect estimates of a 5 \si{\micro\gram/\metre^3} increase in PM\textsubscript{2.5} are illustrated in Figure~\ref{fig:sens_robust_h19_f2} for \textit{H19} Factor2. The significant effect of PM\textsubscript{2.5} on \textit{H19} Factor2 was masked if robust estimator was not used, while the two robust models, although estimation efficiency differed, did not show observable distinction in the estimates. Similar pattern existed in cumulative effects for each model given in Table~\ref{tab:cum_sens_robust}.
+
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=.9\textwidth]{Figures/sens_robust_h19_factor2.jpg}
+    \caption{Week-specific change in \textit{H19} Factor2 for a 5 \si{\micro\gram/\metre^3} increase in PM\textsubscript{2.5} concentration, using models with different robustness.}
+    \label{fig:sens_robust_h19_f2}
+\end{figure}
+
+
+\begin{table}[htp!]\footnotesize
+\caption{The cumulative effects of a 5 \si{\micro\gram/\metre^3} increase in PM\textsubscript{2.5} concentration on \textit{H19} Factor2 over different exposure windows, in models with different robustness.}
+\label{tab:cum_sens_robust}
+\centering
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\multicolumn{1}{l}{} & \multicolumn{3}{c}{\textbf{Change in factor scores (99.15\% CI)}} \\ \cmidrule(l){2-4} 
+\multicolumn{1}{c}{\textbf{Exposure window}} & \multicolumn{1}{c}{\textbf{Classical}} & \multicolumn{1}{c}{\textbf{Robust1}} & \multicolumn{1}{c}{\textbf{Robust2}} \\ \midrule
+Overall (1-40 weeks) & -0.25 [-1.03, 0.53] & -0.55 [-1.30, 0.20] & -0.55 [-1.30, 0.19] \\
+Trimester 1 & 0.01 [-0.63, 0.64] & 0.15 [-0.50, 0.79] & 0.145 [-0.49, 0.79] \\
+Trimester 2 & 0.03 [-0.40, 0.46] & -0.15[-0.58, 0.28] & -0.15 [-0.59, 0.28] \\
+Trimester 3 & -0.29 [-0.65, 0.08] & -0.52 [-0.86, -0.17] & -0.52 [-0.87, -0.18] \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Sample plate 5 also appeared to be outlying for \textit{IGF2} Factor4, we therefore adjusted the robustness at sample plate level in this model by setting k=1.69. The sentrix positions in this model did not gain low robustness weights (visualized in Figure~\ref{fig:res_igf2_1}), so we set the robustness in sentrix position level back to the classical one. Table~\ref{tab:sens_igf2_robust} lists the comparison between the three models. The estimates showed similar pattern as for \textit{H19} Factor2. The model estimates of the two robust models were only slightly different from the ``classical" model (Figure~\ref{fig:sens_robust_igf2_f4}).
+
+
+\subsection{Excluding preterm birth observations}
+
+As described in section~\ref{sec:data}, when delivery occurred before week 40, the weekly mean PM\textsubscript{2.5} concentrations after delivery until week 40 were set to zero. However, zero was not in the normal range of PM\textsubscript{2.5} concentration and might behave as extreme outlying exposure values. The earliest delivery in our data was at week 31, resulting in 9 missing values which were set to zero. To investigate the potential impact of these zero exposure values on our results, we conducted a sensitivity analysis where the 15 preterm-birth observations were excluded and we fitted models on the remaining 175 observations.
+
+The model estimates are shown in Figure~\ref{fig:sens_preterm_igf2} and Figure~\ref{fig:sens_preterm_h19}. Only slight changes were observed comparing to Figure~\ref{fig:igf2_pred} and Figure~\ref{fig:h19_pred}. The differences in late gestation were minimal. Regarding significant effects, \textit{H19} Factor2 and Factor5 had slightly wider effect windows (Factor2: week 26 to week 36; Factor5: week 5 to week 13). The cumulative effects became only slightly more evident if preterm-birth observations were excluded (Table~\ref{tab:cum_sens_preterm}). Therefore, setting missing PM\textsubscript{2.5} concentration to zero before week 37 did not seem to induce much estimation bias.
+
+\begin{figure}[htp!]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/sens_preterm_igf2.jpg}
+    \caption{The model estimates excluding preterm birth for \textit{IGF2}.}
+    \label{fig:sens_preterm_igf2}
+\end{figure}
+
+\begin{figure}[htp!]
+    \centering
+    \includegraphics[width=\textwidth]{Figures/sens_preterm_h19.jpg}
+    \caption{The model estimates excluding preterm birth for \textit{H19}.}
+    \label{fig:sens_preterm_h19}
+\end{figure}
+
+\begin{table}[htp!]\footnotesize
+\caption{The cumulative effects of a 5 \si{\micro\gram/\metre^3} increase in PM\textsubscript{2.5} concentration on \textit{{H19}} Factor2 and Factor5 over different exposure windows, including or without preterm-birth observations.}
+\label{tab:cum_sens_preterm}
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & \multicolumn{1}{l}{} & \multicolumn{2}{c}{\textbf{Change in factor scores (99.15\% CI)}} \\ \cmidrule(l){3-4} 
+ & \multicolumn{1}{l}{\textbf{Exposure window}} & \multicolumn{1}{c}{\textbf{Preterm-birth incl.}} & \multicolumn{1}{c}{\textbf{Preterm-birth excl.}} \\ \midrule
+\multicolumn{1}{l|}{\multirow{4}{*}{\textbf{Factor2}}} & Overall (1-40 weeks) & -0.55 [-1.30, 0.20] & -0.45 [-1.23, 0.34] \\
+\multicolumn{1}{l|}{} & Trimester 1 & 0.15 [-0.50, 0.79] & 0.28 [-0.44, 1.00] \\
+\multicolumn{1}{l|}{} & Trimester 2 & -0.15[-0.58, 0.28] & -0.10 [-0.59, 0.39] \\
+\multicolumn{1}{l|}{} & Trimester 3 & -0.52 [-0.86, -0.17] & -0.60 [-0.97, -0.22] \\ \midrule
+\multicolumn{1}{l|}{\multirow{4}{*}{\textbf{Factor5}}} & Overall (1-40 weeks) & 0.57 [-0.24, 1.38] & 0.55 [-0.31, 1.42] \\
+\multicolumn{1}{l|}{} & Trimester 1 & 0.73 [0.05, 1.41] & 0.85 [0.07, 1.62] \\
+\multicolumn{1}{l|}{} & Trimester 2 & -0.03 [-0.41, 1.41] & -0.07 [-0.60, 0.45] \\
+\multicolumn{1}{l|}{} & Trimester 3 & -0.03 [-0.41, 0.34] & -0.14 [-0.54, 0.27] \\ \bottomrule
+\end{tabular}
+\end{table}
